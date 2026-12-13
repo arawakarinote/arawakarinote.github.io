@@ -83,4 +83,4 @@ footer{text-align:center;font-size:.78rem;color:var(--navy-soft);margin-top:10px
 .progress.many{gap:4px;flex-wrap:wrap}.progress.many span{width:14px}
 #topgo .go{background:var(--hl)}
 .section-t{font-weight:900;margin:22px 0 4px}
-.soon{font-size:.85rem;color:var(--navy-soft);margin:4px 2px 20px}
+.soon{word-break:keep-all;font-size:.85rem;color:var(--navy-soft);margin:4px 2px 20px}
