@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>中2 冬休みチェック① 3問で、どこまで大丈夫？｜アラ・ワカリノート</title>
-<meta name="description" content="未来の形・比べる形・must / have to。中2英語のつまずきを3問でたしかめる無料チェック。">
+<meta name="description" content="未来の形・比べる形・must / have to。1分でできる無料チェック。">
 <meta property="og:title" content="中2 冬休みチェック① 3問で、どこまで大丈夫？">
 <meta property="og:description" content="未来の形・比べる形・must / have to。1分でできる無料チェック。">
 <meta property="og:image" content="https://arawakarinote.github.io/og/chu2-1.png">
@@ -37,11 +37,11 @@
   </section>
 
   <section id="quiz" hidden>
-    <div class="progress" id="prog"><span></span><span></span><span></span></div>
+    <div class="progress" id="prog"></div>
     <p class="qno" id="qno"></p>
     <div class="card">
       <p class="scene" id="scene"></p>
-      <p class="ask">どっちが正しい？</p>
+      <p class="ask" id="ask"></p>
       <div class="choices" id="choices"></div>
       <div class="feedback" id="fb">
         <img id="fbimg" src="/img/ara-happy.png" alt="">
@@ -54,8 +54,9 @@
   <section id="result" hidden>
     <div class="card score">
       <img id="resimg" src="/img/ara-happy.png" alt="">
-      <p class="big"><span id="sc"></span><span style="font-size:1.4rem"> / 3</span></p>
+      <p class="big"><span id="sc"></span><span id="tot" style="font-size:1.4rem"></span></p>
       <p id="msg" style="margin:.4em 0 0;font-weight:700"></p>
+      <div id="topgo" style="text-align:left"></div>
     </div>
     <div class="card" id="rows"></div>
     <div class="row2">
@@ -73,83 +74,7 @@
   </nav>
   <footer>答えは、どこにも送りません。</footer>
 </div>
-
-<script>
-const Q=[
- {scene:'「あした、おばあちゃんに会いに行くよ」（もう決めている予定）',
-  c:['I\'m going to visit my grandma tomorrow.','I\'m going to visiting my grandma tomorrow.'],a:0,
-  why:'going to のあとは、もとの形（visit）。',
-  step:{n:'中2 STEP1',t:'未来の形 will・be going to',url:'https://note.com/arawakarinote/n/n1e58d9dec35b',open:'2026-12-11T19:00:00+09:00',when:'12/11',free:'無料'}},
- {scene:'「この箱は、あの箱より重い」',
-  c:['This box is more heavy than that one.','This box is heavier than that one.'],a:1,
-  why:'heavy のように y で終わることばは、y を i にかえて er（heavier）。more はつけない。',
-  step:{n:'中2 STEP2',t:'比べる形 er・est／more・most',url:'https://note.com/arawakarinote/n/n0d720f3fcace',open:'2026-12-14T19:00:00+09:00',when:'12/14',free:'はじめの部分は無料'}},
- {scene:'「ケンは今日、部屋をそうじしなければならない」',
-  c:['Ken have to clean his room today.','Ken has to clean his room today.'],a:1,
-  why:'I・you 以外の1人（Ken）は has to。',
-  step:{n:'中2 STEP3',t:'must と have to',url:'https://note.com/arawakarinote/n/n3548229e9fea',open:'2026-12-16T19:00:00+09:00',when:'12/16',free:'はじめの部分は無料'}}
-];
-let i=0,res=[];
-const $=id=>document.getElementById(id);
-function show(id){['start','quiz','result'].forEach(s=>$(s).hidden=(s!==id));window.scrollTo(0,0)}
-function render(){
-  const q=Q[i];
-  $('qno').textContent=(i+1)+' / '+Q.length;
-  [...$('prog').children].forEach((s,k)=>{s.className=k<i?(res[k]?'ok':'ng'):(k===i?'on':'')});
-  $('scene').textContent=q.scene;
-  const box=$('choices');box.innerHTML='';
-  q.c.forEach((t,k)=>{
-    const b=document.createElement('button');b.className='choice en';
-    b.innerHTML='<span class="n">'+(k+1)+'</span><span></span>';b.lastChild.textContent=t;
-    b.onclick=()=>answer(k);box.appendChild(b);
-  });
-  $('fb').classList.remove('show');$('next').classList.remove('show');
-}
-function answer(k){
-  const q=Q[i],ok=k===q.a;res[i]=ok;
-  [...$('choices').children].forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
-  $('fbmark').textContent=ok?'○ 正解！':'× ざんねん。正しいのは '+(q.a+1);
-  $('fbmark').className='mark '+(ok?'ok':'ng');
-  $('fbwhy').textContent=q.why;
-  $('fbimg').src=ok?'/img/ara-happy.png':'/img/ara-think.png';
-  $('fb').classList.add('show');
-  $('next').textContent=i<Q.length-1?'次へ':'結果を見る';
-  $('next').classList.add('show');
-}
-$('next').onclick=()=>{if(i<Q.length-1){i++;render()}else result()};
-function result(){
-  const sc=res.filter(Boolean).length;
-  $('sc').textContent=sc;
-  $('msg').textContent=sc===3?'中2の前半はばっちり。':sc===2?'あと1つ。下の × のところだけ見ておこう。':'× のところから、1つずつでOK。';
-  $('resimg').src=sc===3?'/img/ara-happy.png':'/img/ara-think.png';
-  const rows=$('rows');rows.innerHTML='';
-  Q.forEach((q,k)=>{
-    const r=document.createElement('div');r.className='res-row';
-    const m=document.createElement('span');m.className='m '+(res[k]?'ok':'ng');m.textContent=res[k]?'○':'×';
-    const d=document.createElement('div');d.style.flex='1';
-    const p=document.createElement('p');p.style.margin='0';p.className='en';p.style.fontWeight='700';p.textContent=q.c[q.a];
-    const w=document.createElement('p');w.style.margin='2px 0 0';w.style.fontSize='.92rem';w.textContent=q.why;
-    d.append(p,w);
-    if(!res[k]){
-      const a=document.createElement('a');a.className='go';a.href=q.step.url;
-      const notYet=new Date()<new Date(q.step.open);
-      a.innerHTML='<span><span class="t"></span><br><span class="when"></span></span><span class="arrow">→</span>';
-      a.querySelector('.t').textContent='くわしく：'+q.step.n+' '+q.step.t;
-      a.querySelector('.when').textContent='note・'+q.step.free+(notYet?'（'+q.step.when+' 公開）':'');
-      d.appendChild(a);
-    }
-    r.append(m,d);rows.appendChild(r);
-  });
-  [...$('prog').children].forEach((s,k)=>s.className=res[k]?'ok':'ng');
-  show('result');
-}
-$('go').onclick=()=>{i=0;res=[];render();show('quiz')};
-$('again').onclick=()=>{i=0;res=[];render();show('quiz')};
-$('share').onclick=async()=>{
-  const d={title:'中2 冬休みチェック①',text:'3問で、どこまで大丈夫？',url:location.href};
-  if(navigator.share){try{await navigator.share(d)}catch(e){}}
-  else{try{await navigator.clipboard.writeText(location.href);$('share').textContent='リンクをコピーしました'}catch(e){}}
-};
-</script>
+<script>window.QUIZ={"title": "中2 冬休みチェック①", "shareText": "3問で、どこまで大丈夫？", "allOk": "中2の前半はばっちり。次は ② へ。", "questions": [{"scene": "「あした、おばあちゃんに会いに行くよ」（もう決めている予定）", "c": ["I'm going to visit my grandma tomorrow.", "I'm going to visiting my grandma tomorrow."], "a": 0, "why": "going to のあとは、もとの形（visit）。", "step": "中2 STEP1"}, {"scene": "「この箱は、あの箱より重い」", "c": ["This box is more heavy than that one.", "This box is heavier than that one."], "a": 1, "why": "heavy のように y で終わることばは、y を i にかえて er（heavier）。more はつけない。", "step": "中2 STEP2"}, {"scene": "「ケンは今日、部屋をそうじしなければならない」", "c": ["Ken have to clean his room today.", "Ken has to clean his room today."], "a": 1, "why": "Ken・he・she など、I・you 以外の1人は has to。", "step": "中2 STEP3"}], "steps": {"中2 STEP1": {"t": "未来の形 will・be going to", "url": "https://note.com/arawakarinote/n/n1e58d9dec35b", "free": "無料"}, "中2 STEP2": {"t": "比べる形", "url": "https://note.com/arawakarinote/n/n0d720f3fcace", "open": "2026-12-14T19:00:00+09:00", "when": "12/14"}, "中2 STEP3": {"t": "must と have to", "url": "https://note.com/arawakarinote/n/n3548229e9fea", "open": "2026-12-16T19:00:00+09:00", "when": "12/16"}}};</script>
+<script src="/assets/quiz.js"></script>
 </body>
 </html>
