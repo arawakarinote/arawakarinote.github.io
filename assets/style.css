@@ -80,3 +80,6 @@ footer{text-align:center;font-size:.78rem;color:var(--navy-soft);margin-top:10px
 .en{font-family:"Noto Sans","Helvetica Neue",Arial,sans-serif}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 .nw{white-space:nowrap}
+.progress.many{gap:4px;flex-wrap:wrap}.progress.many span{width:14px}
+#topgo .go{background:var(--hl)}
+.section-t{font-weight:900;margin:22px 0 4px}
