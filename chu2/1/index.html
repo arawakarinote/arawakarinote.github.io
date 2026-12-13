@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中2 冬休みチェック① 3問で、どこまで大丈夫？｜アラ・ワカリノート</title>
+<meta name="description" content="未来の形・比べる形・must / have to。中2英語のつまずきを3問でたしかめる無料チェック。">
+<meta property="og:title" content="中2 冬休みチェック① 3問で、どこまで大丈夫？">
+<meta property="og:description" content="未来の形・比べる形・must / have to。1分でできる無料チェック。">
+<meta property="og:image" content="https://arawakarinote.github.io/og/chu2-1.png">
+<meta property="og:url" content="https://arawakarinote.github.io/chu2/1/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="/"><img src="/img/apple-touch-icon.png" alt="">アラ・ワカリノート</a></header>
+
+  <section id="start">
+    <div class="hero">
+      <div class="txt">
+        <p class="lead" style="margin:0">中2 冬休みチェック ①</p>
+        <h1><span class="hl">3問で、<wbr>どこまで<wbr>大丈夫？</span></h1>
+      </div>
+      <img src="/img/ara-q.png" alt="アラ" width="96">
+    </div>
+    <div class="card">
+      <p style="margin:0 0 12px">未来の形・比べる形・must / have to</p>
+      <button class="btn btn-main" id="go">はじめる</button>
+    </div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="progress" id="prog"><span></span><span></span><span></span></div>
+    <p class="qno" id="qno"></p>
+    <div class="card">
+      <p class="scene" id="scene"></p>
+      <p class="ask">どっちが正しい？</p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="fb">
+        <img id="fbimg" src="/img/ara-happy.png" alt="">
+        <div><p class="mark" id="fbmark"></p><p id="fbwhy"></p></div>
+      </div>
+      <button class="btn btn-main next" id="next">次へ</button>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card score">
+      <img id="resimg" src="/img/ara-happy.png" alt="">
+      <p class="big"><span id="sc"></span><span style="font-size:1.4rem"> / 3</span></p>
+      <p id="msg" style="margin:.4em 0 0;font-weight:700"></p>
+    </div>
+    <div class="card" id="rows"></div>
+    <div class="row2">
+      <button class="btn btn-sub" id="again">もう一回</button>
+      <button class="btn btn-sub" id="share">友だちに出す</button>
+    </div>
+    <a class="btn btn-main" href="/" style="margin-top:12px">ほかのチェック</a>
+  </section>
+
+  <nav class="sns">
+    <a href="https://www.youtube.com/channel/UCp8O3copoQV_LEKz3XT5N0A">YouTube</a>
+    <a href="https://www.tiktok.com/@arawakarinote">TikTok</a>
+    <a href="https://www.instagram.com/arawakarinote/">Instagram</a>
+    <a href="https://note.com/arawakarinote">note</a>
+  </nav>
+  <footer>答えは、どこにも送りません。</footer>
+</div>
+
+<script>
+const Q=[
+ {scene:'「あした、おばあちゃんに会いに行くよ」（もう決めている予定）',
+  c:['I\'m going to visit my grandma tomorrow.','I\'m going to visiting my grandma tomorrow.'],a:0,
+  why:'going to のあとは、もとの形（visit）。',
+  step:{n:'中2 STEP1',t:'未来の形 will・be going to',url:'https://note.com/arawakarinote/n/n1e58d9dec35b',open:'2026-12-11T19:00:00+09:00',when:'12/11',free:'無料'}},
+ {scene:'「この箱は、あの箱より重い」',
+  c:['This box is more heavy than that one.','This box is heavier than that one.'],a:1,
+  why:'heavy のように y で終わることばは、y を i にかえて er（heavier）。more はつけない。',
+  step:{n:'中2 STEP2',t:'比べる形 er・est／more・most',url:'https://note.com/arawakarinote/n/n0d720f3fcace',open:'2026-12-14T19:00:00+09:00',when:'12/14',free:'はじめの部分は無料'}},
+ {scene:'「ケンは今日、部屋をそうじしなければならない」',
+  c:['Ken have to clean his room today.','Ken has to clean his room today.'],a:1,
+  why:'I・you 以外の1人（Ken）は has to。',
+  step:{n:'中2 STEP3',t:'must と have to',url:'https://note.com/arawakarinote/n/n3548229e9fea',open:'2026-12-16T19:00:00+09:00',when:'12/16',free:'はじめの部分は無料'}}
+];
+let i=0,res=[];
+const $=id=>document.getElementById(id);
+function show(id){['start','quiz','result'].forEach(s=>$(s).hidden=(s!==id));window.scrollTo(0,0)}
+function render(){
+  const q=Q[i];
+  $('qno').textContent=(i+1)+' / '+Q.length;
+  [...$('prog').children].forEach((s,k)=>{s.className=k<i?(res[k]?'ok':'ng'):(k===i?'on':'')});
+  $('scene').textContent=q.scene;
+  const box=$('choices');box.innerHTML='';
+  q.c.forEach((t,k)=>{
+    const b=document.createElement('button');b.className='choice en';
+    b.innerHTML='<span class="n">'+(k+1)+'</span><span></span>';b.lastChild.textContent=t;
+    b.onclick=()=>answer(k);box.appendChild(b);
+  });
+  $('fb').classList.remove('show');$('next').classList.remove('show');
+}
+function answer(k){
+  const q=Q[i],ok=k===q.a;res[i]=ok;
+  [...$('choices').children].forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+  $('fbmark').textContent=ok?'○ 正解！':'× ざんねん。正しいのは '+(q.a+1);
+  $('fbmark').className='mark '+(ok?'ok':'ng');
+  $('fbwhy').textContent=q.why;
+  $('fbimg').src=ok?'/img/ara-happy.png':'/img/ara-think.png';
+  $('fb').classList.add('show');
+  $('next').textContent=i<Q.length-1?'次へ':'結果を見る';
+  $('next').classList.add('show');
+}
+$('next').onclick=()=>{if(i<Q.length-1){i++;render()}else result()};
+function result(){
+  const sc=res.filter(Boolean).length;
+  $('sc').textContent=sc;
+  $('msg').textContent=sc===3?'中2の前半はばっちり。':sc===2?'あと1つ。下の × のところだけ見ておこう。':'× のところから、1つずつでOK。';
+  $('resimg').src=sc===3?'/img/ara-happy.png':'/img/ara-think.png';
+  const rows=$('rows');rows.innerHTML='';
+  Q.forEach((q,k)=>{
+    const r=document.createElement('div');r.className='res-row';
+    const m=document.createElement('span');m.className='m '+(res[k]?'ok':'ng');m.textContent=res[k]?'○':'×';
+    const d=document.createElement('div');d.style.flex='1';
+    const p=document.createElement('p');p.style.margin='0';p.className='en';p.style.fontWeight='700';p.textContent=q.c[q.a];
+    const w=document.createElement('p');w.style.margin='2px 0 0';w.style.fontSize='.92rem';w.textContent=q.why;
+    d.append(p,w);
+    if(!res[k]){
+      const a=document.createElement('a');a.className='go';a.href=q.step.url;
+      const notYet=new Date()<new Date(q.step.open);
+      a.innerHTML='<span><span class="t"></span><br><span class="when"></span></span><span class="arrow">→</span>';
+      a.querySelector('.t').textContent='くわしく：'+q.step.n+' '+q.step.t;
+      a.querySelector('.when').textContent='note・'+q.step.free+(notYet?'（'+q.step.when+' 公開）':'');
+      d.appendChild(a);
+    }
+    r.append(m,d);rows.appendChild(r);
+  });
+  [...$('prog').children].forEach((s,k)=>s.className=res[k]?'ok':'ng');
+  show('result');
+}
+$('go').onclick=()=>{i=0;res=[];render();show('quiz')};
+$('again').onclick=()=>{i=0;res=[];render();show('quiz')};
+$('share').onclick=async()=>{
+  const d={title:'中2 冬休みチェック①',text:'3問で、どこまで大丈夫？',url:location.href};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(location.href);$('share').textContent='リンクをコピーしました'}catch(e){}}
+};
+</script>
+</body>
+</html>
