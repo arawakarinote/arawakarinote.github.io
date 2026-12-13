@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スタート地点チェック（中1英語）｜アラ・ワカリノート</title>
+<meta name="description" content="12問で、中学英語のどこから始めればいいかがわかる無料チェック。">
+<meta property="og:title" content="スタート地点チェック（中1英語）">
+<meta property="og:description" content="12問で、中学英語のどこから始めればいいかがわかる無料チェック。">
+<meta property="og:image" content="https://arawakarinote.github.io/og/start.png">
+<meta property="og:url" content="https://arawakarinote.github.io/start/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="/"><img src="/img/apple-touch-icon.png" alt="">アラ・ワカリノート</a></header>
+
+  <section id="start">
+    <div class="hero">
+      <div class="txt">
+        <p class="lead" style="margin:0">中1英語 スタート地点チェック</p>
+        <h1><span class="hl">どこから<wbr>始めればいい？</span></h1>
+      </div>
+      <img src="/img/ara-q.png" alt="アラ" width="96">
+    </div>
+    <div class="card">
+      <p style="margin:0 0 12px">12問（全部できたら、続きの7問）。まちがえた所が、あなたのスタート地点。</p>
+      <button class="btn btn-main" id="go">はじめる</button>
+    </div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="progress" id="prog"></div>
+    <p class="qno" id="qno"></p>
+    <div class="card">
+      <p class="scene" id="scene"></p>
+      <p class="ask" id="ask"></p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="fb">
+        <img id="fbimg" src="/img/ara-happy.png" alt="">
+        <div><p class="mark" id="fbmark"></p><p id="fbwhy"></p></div>
+      </div>
+      <button class="btn btn-main next" id="next">次へ</button>
+    </div>
+  </section>
+
+  <section id="more" hidden>
+    <div class="card score">
+      <img src="/img/ara-happy.png" alt="" style="width:110px">
+      <p class="big" style="font-size:2.2rem">12問 ぜんぶ正解</p>
+      <p style="font-weight:700;margin:.3em 0 12px">続きの7問（13〜19）もやってみる？</p>
+      <button class="btn btn-main" id="moreyes">続きの7問をやる</button>
+      <button class="btn btn-sub" id="moreno" style="margin-top:10px">ここで結果を見る</button>
+    </div>
+  </section>
+  <section id="result" hidden>
+    <div class="card score">
+      <img id="resimg" src="/img/ara-happy.png" alt="">
+      <p class="big"><span id="sc"></span><span id="tot" style="font-size:1.4rem"></span></p>
+      <p id="msg" style="margin:.4em 0 0;font-weight:700"></p>
+      <div id="topgo" style="text-align:left"></div>
+    </div>
+    <div class="card" id="rows"></div>
+    <div class="row2">
+      <button class="btn btn-sub" id="again">もう一回</button>
+      <button class="btn btn-sub" id="share">友だちに出す</button>
+    </div>
+    <a class="btn btn-main" href="/" style="margin-top:12px">ほかのチェック</a>
+  </section>
+
+  <nav class="sns">
+    <a href="https://www.youtube.com/channel/UCp8O3copoQV_LEKz3XT5N0A">YouTube</a>
+    <a href="https://www.tiktok.com/@arawakarinote">TikTok</a>
+    <a href="https://www.instagram.com/arawakarinote/">Instagram</a>
+    <a href="https://note.com/arawakarinote">note</a>
+  </nav>
+  <footer>答えは、どこにも送りません。</footer>
+</div>
+<script>window.QUIZ={"mode": "start", "title": "スタート地点チェック", "shareText": "中学英語、どこから始めればいい？", "firstCount": 12, "moreText": "続きの7問（13〜19）もやってみる？", "moreYes": "続きの7問をやる", "allOk": "中1の土台はばっちり。中2へ進もう。", "nextStep": "中2 STEP1", "questions": [{"scene": "「ケンがトムを押した」（pushed ＝押した）", "c": ["Ken pushed Tom.", "Tom pushed Ken."], "a": 0, "why": "英語は「だれが → どうした → だれを」の順。", "step": "STEP1"}, {"scene": "「おなかすいた」", "c": ["I hungry.", "I'm hungry."], "a": 1, "why": "hungry は様子のことば。I のあとに am（I'm）がいる。", "step": "STEP2"}, {"scene": "「ピザが好き」", "c": ["I'm like pizza.", "I like pizza."], "a": 1, "why": "like は動きのことば。am はいらない。", "step": "STEP2"}, {"ask": "You (　　) kind.", "c": ["am", "are", "is"], "a": 1, "why": "you のときは are。", "step": "STEP3", "show": "You are kind.", "scene": null}, {"ask": "My sister (　　) tennis.", "c": ["play", "plays"], "a": 1, "why": "I・you 以外の1人（my sister）は、動詞に s。", "step": "STEP4", "show": "My sister plays tennis.", "scene": null}, {"ask": "My friends (　　) soccer.", "c": ["play", "plays"], "a": 0, "why": "2人以上（my friends）は s をつけない。", "step": "STEP4", "show": "My friends play soccer.", "scene": null}, {"ask": "(　　) you tired?", "c": ["Do", "Are"], "a": 1, "why": "tired は様子のことば → Are you …?", "step": "STEP5", "show": "Are you tired?", "scene": null}, {"ask": "(　　) Ken play soccer?", "c": ["Do", "Does"], "a": 1, "why": "Ken（I・you 以外の1人）は Does。", "step": "STEP5", "show": "Does Ken play soccer?", "scene": null}, {"ask": "I (　　) like cats.", "c": ["am not", "do not"], "a": 1, "why": "like は動きのことば → do not。", "step": "STEP6", "show": "I do not like cats.", "scene": null}, {"ask": "Ken (　　) like cats.", "c": ["don't", "doesn't"], "a": 1, "why": "Ken（I・you 以外の1人）は doesn't。", "step": "STEP6", "show": "Ken doesn't like cats.", "scene": null}, {"ask": "Do you like cats? — Yes, I (　　).", "c": ["am", "do"], "a": 1, "why": "Do で聞かれたら do で答える。", "step": "STEP7", "show": "Do you like cats? — Yes, I do.", "scene": null}, {"ask": "Can you swim? — No, I (　　).", "c": ["can't", "don't"], "a": 0, "why": "Can で聞かれたら can't で答える。", "step": "STEP8", "show": "Can you swim? — No, I can't.", "scene": null}, {"ask": "どっちが正しい？", "c": ["Where do you live?", "Where you live?"], "a": 0, "why": "Where のあとは、ふつうの質問の形（do you live）。", "step": "STEP9", "scene": null}, {"scene": "「今、テニスをしているところ」", "c": ["I am play tennis now.", "I am playing tennis now."], "a": 1, "why": "「今〜しているところ」は am / are / is ＋ ing の形（ここは I なので am playing）。", "step": "STEP10"}, {"ask": "I like (　　).", "c": ["he", "him"], "a": 1, "why": "「〜を」の位置（動きのことばのあと）は him の形。", "step": "STEP11", "show": "I like him.", "scene": null}, {"ask": "There (　　) two cats under the table.", "c": ["is", "are"], "a": 1, "why": "two cats（2つ以上）なので are。", "step": "STEP12", "show": "There are two cats under the table.", "scene": null}, {"ask": "I (　　) to the park yesterday.", "c": ["go", "went"], "a": 1, "why": "yesterday があるので、過去の形 went。", "step": "STEP13", "show": "I went to the park yesterday.", "scene": null}, {"ask": "I (　　) busy yesterday.", "c": ["am", "was"], "a": 1, "why": "yesterday があるので、am の過去の形 was。", "step": "STEP14", "show": "I was busy yesterday.", "scene": null}, {"ask": "Did you (　　) to school yesterday?", "c": ["go", "went"], "a": 0, "why": "Did のあとは、もとの形。", "step": "STEP15", "show": "Did you go to school yesterday?", "scene": null}], "steps": {"STEP6": {"t": "not の入れ方", "url": "https://note.com/arawakarinote/n/ne0ea874a5158"}, "STEP11": {"t": "he・him・his", "url": "https://note.com/arawakarinote/n/nc7df31b18226"}, "STEP9": {"t": "Where・What で聞く", "url": "https://note.com/arawakarinote/n/nbd273ce6103b"}, "STEP12": {"t": "There is / are", "url": "https://note.com/arawakarinote/n/n560a6baa0ce3"}, "STEP1": {"t": "語順（英語は順番で意味が決まる）", "url": "https://note.com/arawakarinote/n/nd4dca51c5de9", "free": "無料"}, "STEP5": {"t": "質問の文", "url": "https://note.com/arawakarinote/n/n086be03266f1"}, "STEP2": {"t": "be動詞と一般動詞", "url": "https://note.com/arawakarinote/n/n0747ea337c12", "free": "無料"}, "STEP3": {"t": "am・are・is", "url": "https://note.com/arawakarinote/n/n353ab0148fce"}, "STEP14": {"t": "was・were", "url": "https://note.com/arawakarinote/n/ne50f401e58dc"}, "STEP13": {"t": "過去の文", "url": "https://note.com/arawakarinote/n/nd62c8c1ae61a"}, "中2 STEP1": {"t": "未来の形 will・be going to", "url": "https://note.com/arawakarinote/n/n1e58d9dec35b", "free": "無料"}, "STEP10": {"t": "今していること（ing）", "url": "https://note.com/arawakarinote/n/n1b19f932d35d"}, "STEP4": {"t": "動詞の s", "url": "https://note.com/arawakarinote/n/n8bfbaac625d6"}, "STEP7": {"t": "Yes・No で短く答える", "url": "https://note.com/arawakarinote/n/n353f24a3a305"}, "STEP15": {"t": "過去の質問と否定", "url": "https://note.com/arawakarinote/n/nf339590fae75"}, "STEP8": {"t": "can の文", "url": "https://note.com/arawakarinote/n/n0de379937a29"}}};</script>
+<script src="/assets/quiz.js"></script>
+</body>
+</html>
