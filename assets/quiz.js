@@ -72,6 +72,7 @@ function result(){
     r.append(d);rows.appendChild(r);
   });
   show('result');
+  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:location.pathname+'#done',title:'解き終えた',event:true})}catch(e){}
 }
 $('next').onclick=()=>{if(i<order.length-1){i++;render()}else result()};
 $('go').onclick=()=>{res=[];stage=0;begin(0,first)};
