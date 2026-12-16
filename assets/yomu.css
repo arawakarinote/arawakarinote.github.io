@@ -1,0 +1,23 @@
+.sm{font-size:.85rem;color:#5f7380;margin:.3em 0}
+.tip .tip-h{font-size:.8rem;color:#5f7380;margin:0 0 .2em}
+.tip p{margin:.2em 0}
+.passage p{margin:.5em 0;line-height:1.8}
+.passage .scn{font-size:.9rem;color:#4a6572;background:#f2f5f7;padding:6px 10px;border-radius:8px}
+.passage .ttl{text-align:center;font-weight:700}
+.passage,.qcard .qp,.choice{font-feature-settings:"palt" 0}
+.tb{border-collapse:collapse;margin:.6em auto;font-size:.95rem}
+.tb th,.tb td{border:1px solid #c9d5dc;padding:4px 12px;text-align:left}
+.tb th{background:#f2f5f7}
+.qcard .qno{font-weight:900;margin:0 0 .4em}
+.qcard .qt2{font-weight:500;font-size:.85rem;color:#5f7380}
+.qcard .qp p{margin:.3em 0}
+.qcard .qt{border-left:4px solid #c9d5dc;background:#f7f9fa;padding:6px 10px;margin:.5em 0;font-size:.95rem}
+.qcard .choices{margin-top:.6em}
+.qcard .feedback .why,.qcard .feedback .where{margin:.2em 0;font-size:.92rem}
+.qcard .back{display:block;text-align:right;font-size:.82rem;margin-top:.4em;color:#5f7380}
+.mk{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+
+/* 1〜2文字だけの行を減らす */
+p,h1,h2,.why,.where,.scene,.q,.s,.t,.when{text-wrap:pretty;word-break:auto-phrase}
+h1,.h1{text-wrap:balance}
+div.go,a.go:not([href]){opacity:.6;cursor:default}

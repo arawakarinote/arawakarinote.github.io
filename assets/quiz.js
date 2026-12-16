@@ -38,10 +38,10 @@ function answer(k){
   $('next').focus({preventScroll:true});
 }
 function goLink(step){
-  const s=D.steps[step];const a=el('a','go');a.href=s.url;
-  const notYet=s.open&&new Date()<new Date(s.open);
+  const s=D.steps[step];const notYet=s.open&&new Date()<new Date(s.open);
+  const a=el(notYet?'div':'a','go');if(!notYet)a.href=s.url;
   const box=el('span');const t=el('span','t','くわしく：'+step+' '+s.t);const w=el('span','when','note・'+(s.free||'はじめの部分は無料')+(notYet?'（'+s.when+' 公開）':''));
-  box.append(t,el('br'),w);a.append(box,el('span','arrow','→'));return a;
+  box.append(t,el('br'),w);a.append(box);if(!notYet)a.append(el('span','arrow','→'));return a;
 }
 function result(){
   const done=order;

@@ -84,3 +84,8 @@ footer{text-align:center;font-size:.78rem;color:var(--navy-soft);margin-top:10px
 #topgo .go{background:var(--hl)}
 .section-t{font-weight:900;margin:22px 0 4px}
 .soon{word-break:keep-all;font-size:.85rem;color:var(--navy-soft);margin:4px 2px 20px}
+
+/* 1〜2文字だけの行を減らす */
+p,h1,h2,.why,.where,.scene,.q,.s,.t,.when{text-wrap:pretty;word-break:auto-phrase}
+h1,.h1{text-wrap:balance}
+div.go,a.go:not([href]){opacity:.6;cursor:default}
